@@ -100,16 +100,16 @@ class BatchEntryController extends Controller
             })
             ->distinct()
             ->select('households.id', 'households.head_first_name', 'households.head_middle_name', 'households.head_last_name', 'households.head_suffix', 'zones.zone_number', 'households.contact_number')
-            ->limit(10)
+            ->limit(6)
             ->get()
             ->map(function ($h) {
-                $contact = $h->contact_number ? " - {$h->contact_number}" : '';
+                $contact = $h->contact_number ? " · {$h->contact_number}" : '';
                 $headName = fullName($h->head_last_name, $h->head_first_name, $h->head_middle_name, $h->head_suffix);
 
                 return [
                     'id' => $h->id,
                     'text' => $headName,
-                    'subtext' => "Head: {$headName} | Zone {$h->zone_number}{$contact}",
+                    'subtext' => "Zone {$h->zone_number}{$contact}",
                 ];
             });
 
@@ -135,7 +135,7 @@ class BatchEntryController extends Controller
         return response()->json([
             'id' => $household->id,
             'text' => $household->display_name,
-            'subtext' => ($household->zone ? "Zone {$household->zone->zone_number}" : 'No zone').($household->contact_number ? " - {$household->contact_number}" : ''),
+            'subtext' => ($household->zone ? "Zone {$household->zone->zone_number}" : 'No zone').($household->contact_number ? " · {$household->contact_number}" : ''),
         ]);
     }
 
