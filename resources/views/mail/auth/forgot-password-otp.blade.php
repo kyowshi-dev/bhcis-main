@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Password Reset Code</title>
 </head>
-<body style="margin:0; padding:0; background:#f0f4f2; font-family: Poppins, 'Segoe UI', system-ui, sans-serif;">
+<body style="margin:0; padding:0; background:#f0f4f2; font-family: 'Public Sans', 'Segoe UI', system-ui, sans-serif;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4f2; padding:32px 16px;">
         <tr>
             <td align="center">
