@@ -96,7 +96,7 @@ class DashboardRoutingTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Top Illnesses');
+            ->assertSee('Top illnesses');
     }
 
     public function test_user_with_no_role_falls_back_to_admin_dashboard(): void
@@ -106,7 +106,7 @@ class DashboardRoutingTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Top Illnesses');
+            ->assertSee('Top illnesses');
     }
 
     public function test_health_worker_role_string_is_used_when_role_id_missing(): void
