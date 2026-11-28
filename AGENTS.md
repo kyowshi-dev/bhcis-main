@@ -41,6 +41,7 @@ Aesthetic preferences never carry the same authority as security, privacy, acces
 - Direction over decoration: a color, badge, or motion earns its place only if it helps the user.
 - Task-oriented screens must make the primary task or next relevant action clear. Informational screens must make context and hierarchy clear.
 - App-shell UI and print/PDF forms are two distinct modes and must not share styling tokens.
+- App shell font is Public Sans (self-hosted woff2 in `public/fonts/`); official DOH print forms remain Arial.
 
 ## Change discipline
 
