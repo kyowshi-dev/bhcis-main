@@ -12,14 +12,15 @@
                 var stored = localStorage.getItem('bhcis-theme');
                 var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
                 if (dark) document.documentElement.classList.add('dark');
+
+                var collapsed = localStorage.getItem('bhcis-sidebar-collapsed');
+                if (collapsed === null) collapsed = localStorage.getItem('sidebarCollapsed');
+                if (collapsed === 'true') document.documentElement.classList.add('sidebar-collapsed');
             } catch (e) {}
         })();
     </script>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/logo.svg') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/layout.js'])
     @livewireStyles
 
@@ -27,7 +28,15 @@
 
 <body x-data="{
         sidebarOpen: false,
-        sidebarCollapsed: localStorage.getItem('sidebarCollapsed') === 'true',
+        sidebarCollapsed: (function () {
+            try {
+                var stored = localStorage.getItem('bhcis-sidebar-collapsed');
+                if (stored === null) stored = localStorage.getItem('sidebarCollapsed');
+                return stored === 'true';
+            } catch (e) {
+                return false;
+            }
+        })(),
         openDropdown: null,
         showVitalsModal: false,
         lastDrawerTrigger: null,
@@ -51,7 +60,7 @@
       x-on:open-vitals-modal.window="showVitalsModal = true"
       x-on:close-vitals-modal.window="showVitalsModal = false"
       x-on:keydown.escape.window="if (openDropdown) { openDropdown = null; } else if (sidebarOpen) { closeDrawer(); }"
-      x-effect="localStorage.setItem('sidebarCollapsed', sidebarCollapsed)">
+      x-effect="document.documentElement.classList.toggle('sidebar-collapsed', sidebarCollapsed); try { localStorage.setItem('bhcis-sidebar-collapsed', sidebarCollapsed); } catch (e) {}">
 
     @php
         /** @var \App\Models\User|null $authUser */
