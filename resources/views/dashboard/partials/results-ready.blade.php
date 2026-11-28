@@ -1,7 +1,7 @@
 <div class="rounded-xl border p-4 lg:p-5" style="background: var(--bg-surface); border-color: var(--border); box-shadow: var(--shadow-sm);">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
         <div>
-            <h2 class="font-display font-semibold text-lg lg:text-xl" style="color: var(--ink);">{{ $panelTitle }}</h2>
+            <h2 class="font-display font-semibold text-base lg:text-lg" style="color: var(--ink);">{{ $panelTitle }}</h2>
             <p class="text-sm mt-0.5" style="color: var(--ink-muted);">{{ $panelSubtitle }}</p>
         </div>
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold shrink-0" style="background: var(--teal-soft); color: var(--primary);">
@@ -40,7 +40,7 @@
     <ul class="space-y-2">
         @forelse ($resultsReady ?? [] as $result)
             <li class="rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-                style="border-color: var(--border); background: var(--bg-surface-elevated);">
+                style="border-color: var(--border); background: var(--bg-inset);">
                 <div class="min-w-0">
                     <p class="text-sm font-semibold" style="color: var(--ink);">
                         {{ fullName($result->last_name, $result->first_name) }}
@@ -50,7 +50,7 @@
                         Completed {{ \Carbon\Carbon::parse($result->updated_at)->format('M j, Y g:i A') }}
                     </p>
                     @if ($result->diagnosis_summary ?? null)
-                        <p class="text-xs mt-1 line-clamp-2" style="color: var(--ink-subtle);">{{ $result->diagnosis_summary }}</p>
+                        <p class="text-xs mt-1 line-clamp-2" style="color: var(--ink-muted);">{{ $result->diagnosis_summary }}</p>
                     @endif
                 </div>
                 <div class="flex flex-wrap shrink-0 gap-2">
