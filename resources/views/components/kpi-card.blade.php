@@ -43,7 +43,7 @@
         <i class="{{ $icon }}" aria-hidden="true"></i>
     </span>
     <div class="min-w-0 flex-1">
-        <p class="kpi-card__label truncate" style="color: {{ $labelColor }};">{{ $label }}</p>
+        <p class="kpi-card__label" style="color: {{ $labelColor }};">{{ $label }}</p>
         @if ($isZero)
             <p class="kpi-card__value">0</p>
             @if ($hasHref && $hrefLabel)
