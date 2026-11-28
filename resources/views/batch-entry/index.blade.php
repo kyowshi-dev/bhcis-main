@@ -32,7 +32,7 @@
                     class="px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors">
                 <i class="fa-solid fa-clock-rotate-left mr-1.5" aria-hidden="true"></i>
                 Recent Entries
-                <span class="ml-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold text-white" style="background: var(--primary);" x-ref="recentBadge" x-text="0"></span>
+                <span class="ml-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold text-white" style="background: var(--primary);" x-text="recentCount"></span>
             </button>
         </nav>
     </div>
@@ -52,15 +52,11 @@
 function batchEntry() {
     return {
         activeTab: 'patient',
-        recentCount: 0,
+        recentCount: {{ isset($recentPatients) ? count($recentPatients) : 0 }},
 
         init() {
-            // Listen for patient-added from registration form
-            window.addEventListener('patient-added', () => {
-                this.recentCount++;
-            });
-            // Listen for count updates from recent-entries component
-            this.$on('recent-entries-updated', (e) => {
+            // Badge count is driven solely by recent-entries-updated (absolute count)
+            window.addEventListener('recent-entries-updated', (e) => {
                 this.recentCount = e.detail.count;
             });
         },
