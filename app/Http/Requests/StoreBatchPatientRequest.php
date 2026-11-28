@@ -89,6 +89,10 @@ class StoreBatchPatientRequest extends FormRequest
             'new_household_zone_id.required_if' => 'Zone is required when creating a new household.',
             'new_household_head_first_name.required_if' => 'Head first name is required when creating a new household.',
             'new_household_head_last_name.required_if' => 'Head last name (family name) is required when creating a new household.',
+            'is_philhealth_member.required' => 'Please indicate whether the patient is a PhilHealth member.',
+            'is_philhealth_member.in' => 'Please indicate whether the patient is a PhilHealth member.',
+            'is_pcb_member.required' => 'Please indicate whether the patient is a PCB member.',
+            'is_pcb_member.in' => 'Please indicate whether the patient is a PCB member.',
         ];
     }
 
@@ -103,9 +107,19 @@ class StoreBatchPatientRequest extends FormRequest
             'create_new_household' => $createNew,
             'has_4ps' => $this->boolean('has_4ps') ? 1 : 0,
             'has_nhts' => $this->boolean('has_nhts') ? 1 : 0,
-            'is_philhealth_member' => in_array($this->input('is_philhealth_member'), ['y', 'yes', '1'], true) ? 'y' : 'n',
-            'is_pcb_member' => in_array($this->input('is_pcb_member'), ['y', 'yes', '1'], true) ? 'y' : 'n',
         ]);
+
+        // Only coerce when an answer was given - missing/null must fail `required`.
+        if ($this->filled('is_philhealth_member')) {
+            $this->merge([
+                'is_philhealth_member' => in_array($this->input('is_philhealth_member'), ['y', 'yes', '1'], true) ? 'y' : 'n',
+            ]);
+        }
+        if ($this->filled('is_pcb_member')) {
+            $this->merge([
+                'is_pcb_member' => in_array($this->input('is_pcb_member'), ['y', 'yes', '1'], true) ? 'y' : 'n',
+            ]);
+        }
 
         if ($this->input('is_philhealth_member') !== 'y') {
             $this->merge([
