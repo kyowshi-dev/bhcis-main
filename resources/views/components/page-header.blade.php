@@ -4,7 +4,7 @@
     'icon' => null,
 ])
 
-<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div class="flex items-start gap-3">
         @if ($icon)
             <span class="mt-0.5 header-chip">
@@ -14,7 +14,7 @@
         <div>
             <h1 class="font-display font-semibold text-2xl lg:text-3xl text-ink">{{ $title ?? $slot }}</h1>
             @if ($subtitle)
-                <p class="text-sm mt-1 text-ink-muted">{{ $subtitle }}</p>
+                <p class="text-sm mt-1.5 text-ink-muted">{{ $subtitle }}</p>
             @endif
         </div>
     </div>
