@@ -10,6 +10,13 @@ use Illuminate\Support\Collection;
 final class DashboardChartsService
 {
     /**
+     * On-brand slice/legend palette (DOH green, teal, sky, amber, mid green,
+     * slate). ApexCharts needs literal colors, so these mirror the project's
+     * semantic green/blue/amber tones rather than referencing CSS variables.
+     */
+    public const PIE_COLORS = ['#0d4a3c', '#0f766e', '#0284c7', '#b45309', '#2f9e7d', '#64748b'];
+
+    /**
      * @param  Collection<int, object{day: string, total: int}>  $rows
      */
     public static function patientVolumeChart(Carbon $today, Collection $rows): LineChartModel
@@ -21,9 +28,10 @@ final class DashboardChartsService
         }
 
         $chart = (new LineChartModel)
-            ->setTitle('Patient volume')
+            // The dashboard panel already renders the title and subtitle; a
+            // chart-internal title would duplicate them.
+            ->setTitle('')
             ->singleLine()
-            ->withLegend()
             ->setDataLabelsEnabled(true)
             ->setAnimated(false)
             // Mid-tone green reads on both light and dark cards (first visit
@@ -44,21 +52,16 @@ final class DashboardChartsService
      */
     public static function presentingIllnessesChart(Collection $rows): PieChartModel
     {
-        $colors = ['#15803d', '#f97316', '#ec4899', '#22c55e', '#3b82f6', '#f59e0b'];
+        $colors = self::PIE_COLORS;
 
         $chart = (new PieChartModel)
-            ->setTitle('Top presenting illnesses')
+            // Panel header supplies the title; keep the plot itself clean.
+            ->setTitle('')
             ->asDonut()
             ->withoutLegend()
             ->setDataLabelsEnabled(false)
             ->setColors($colors)
             ->setThemeMode(self::chartThemeMode());
-
-        if ($rows->isEmpty()) {
-            $chart->addSlice('No diagnoses', 1, '#94a3b8');
-
-            return $chart;
-        }
 
         foreach ($rows->values() as $index => $illness) {
             $chart->addSlice(
