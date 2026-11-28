@@ -23,11 +23,31 @@
 
         {{-- Household Selection --}}
         <div class="pb-4 border-b border-border">
-            <h3 class="text-sm lg:text-base font-extrabold mb-2 lg:mb-3 flex items-center" style="color: var(--ink);">
-                <span class="mr-2"><i class="fas fa-home" aria-hidden="true"></i></span>
-                Household
+            <h3 class="mb-2 lg:mb-3">
+                <button type="button"
+                        @click="sections.household = !sections.household"
+                        :aria-expanded="sections.household.toString()"
+                        aria-controls="batch-household-body"
+                        class="w-full flex items-center justify-between gap-3 text-left rounded-lg px-2 -mx-2 py-1 transition-colors hover:bg-black/[0.03]">
+                    <span class="text-sm lg:text-base font-extrabold flex items-center" style="color: var(--ink);">
+                        <span class="mr-2"><i class="fas fa-home" aria-hidden="true"></i></span>
+                        Household
+                    </span>
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span x-show="!sections.household && selectedHousehold" x-cloak
+                              class="inline-flex items-center gap-1.5 min-w-0 max-w-[55%] text-[11px]"
+                              style="color: var(--primary);">
+                            <i class="fa-solid fa-house-chimney shrink-0" aria-hidden="true"></i>
+                            <span class="truncate font-medium"
+                                  x-text="[selectedHousehold?.text, selectedHousehold?.subtext].filter(Boolean).join(' · ')"></span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 shrink-0"
+                           :class="{ 'rotate-180': sections.household }" style="color: var(--ink-muted);" aria-hidden="true"></i>
+                    </span>
+                </button>
             </h3>
 
+            <div id="batch-household-body" x-show="sections.household">
             <input type="hidden" name="create_new_household" :value="creatingHousehold ? 1 : 0">
 
             {{-- Toggle buttons --}}
@@ -46,7 +66,7 @@
                 </button>
 
                 <button type="button"
-                        @click="creatingHousehold = true"
+                        @click="creatingHousehold = true; sections.household = true"
                         :class="creatingHousehold ? 'border-primary bg-surface shadow-sm' : 'border-border opacity-60'"
                         class="rounded-xl border p-3 text-left transition-all duration-200 hover:border-primary">
                     <div class="flex items-center justify-between gap-2">
@@ -115,7 +135,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4">
                     <div>
                         <label class="block text-xs uppercase tracking-wide font-semibold text-ink-muted mb-1">Zone <span class="text-danger">*</span></label>
-                        <select x-model="newHousehold.zone_id" required
+                        <select x-model="newHousehold.zone_id" :required="creatingHousehold && sections.household"
                                 class="w-full px-3 lg:px-4 py-2 rounded-xl border border-border focus:ring-accent-blue focus:border-accent-blue text-sm">
                             <option value="">Select zone</option>
                             @foreach($zones as $zone)
@@ -126,14 +146,14 @@
                     </div>
                     <div>
                         <label class="block text-xs uppercase tracking-wide font-semibold text-ink-muted mb-1">Head First Name <span class="text-danger">*</span></label>
-                        <input type="text" x-model="newHousehold.head_first_name" required
+                        <input type="text" x-model="newHousehold.head_first_name" :required="creatingHousehold && sections.household"
                                class="w-full px-3 lg:px-4 py-2 rounded-xl border border-border focus:ring-accent-blue focus:border-accent-blue text-sm"
                                placeholder="e.g. Juan">
                         <p x-show="newHouseholdErrors.head_first_name" x-text="newHouseholdErrors.head_first_name" class="text-danger text-xs mt-1"></p>
                     </div>
                     <div>
                         <label class="block text-xs uppercase tracking-wide font-semibold text-ink-muted mb-1">Head Last Name (Family) <span class="text-danger">*</span></label>
-                        <input type="text" x-model="newHousehold.head_last_name" required
+                        <input type="text" x-model="newHousehold.head_last_name" :required="creatingHousehold && sections.household"
                                class="w-full px-3 lg:px-4 py-2 rounded-xl border border-border focus:ring-accent-blue focus:border-accent-blue text-sm"
                                placeholder="e.g. Santos">
                         <p x-show="newHouseholdErrors.head_last_name" x-text="newHouseholdErrors.head_last_name" class="text-danger text-xs mt-1"></p>
@@ -173,6 +193,7 @@
                 </div>
 
                 <input type="hidden" name="household_id" :value="selectedHousehold?.id">
+            </div>
             </div>
         </div>
 
@@ -323,10 +344,28 @@
 
         {{-- Socio-Economic Status --}}
         <div class="pb-4 border-b border-border">
-            <h3 class="text-sm lg:text-base font-extrabold mb-2 lg:mb-3 flex items-center" style="color: var(--ink);">
-                <span class="mr-2"><i class="fas fa-peso-sign" aria-hidden="true"></i></span>
-                Socio-Economic Status
+            <h3 class="mb-2 lg:mb-3">
+                <button type="button"
+                        @click="sections.socio = !sections.socio"
+                        :aria-expanded="sections.socio.toString()"
+                        aria-controls="batch-socio-body"
+                        class="w-full flex items-center justify-between gap-3 text-left rounded-lg px-2 -mx-2 py-1 transition-colors hover:bg-black/[0.03]">
+                    <span class="text-sm lg:text-base font-extrabold flex items-center" style="color: var(--ink);">
+                        <span class="mr-2"><i class="fas fa-peso-sign" aria-hidden="true"></i></span>
+                        Socio-Economic Status
+                    </span>
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span x-show="!sections.socio" x-cloak
+                              class="hidden sm:inline-flex items-center gap-1.5 text-[11px] truncate"
+                              style="color: var(--ink-muted);"
+                              x-text="'PhilHealth: ' + (form.is_philhealth_member === 'y' ? 'Yes' : form.is_philhealth_member === 'n' ? 'No' : '—') + ' · PCB: ' + (form.is_pcb_member === 'y' ? 'Yes' : form.is_pcb_member === 'n' ? 'No' : '—') + ' · 4Ps: ' + (form.has_4ps ? 'Yes' : 'No') + ' · NHTS: ' + (form.has_nhts ? 'Yes' : 'No')"></span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 shrink-0"
+                           :class="{ 'rotate-180': sections.socio }" style="color: var(--ink-muted);" aria-hidden="true"></i>
+                    </span>
+                </button>
             </h3>
+
+            <div id="batch-socio-body" x-show="sections.socio" x-cloak>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4 mb-2 lg:mb-3">
                 <div>
@@ -382,6 +421,7 @@
                            class="h-4 w-4 text-accent-blue focus:ring-accent-blue border-border rounded">
                     <label for="batch_nhts" class="ml-2 block text-xs lg:text-sm font-medium">NHTS / Indigent</label>
                 </div>
+            </div>
             </div>
         </div>
 
@@ -439,9 +479,9 @@ function patientBatchForm() {
             civil_status: '',
             family_relationship: '',
             birth_place: '',
-            is_philhealth_member: 'n',
+            is_philhealth_member: null,
             philhealth_no: '',
-            is_pcb_member: 'n',
+            is_pcb_member: null,
             has_4ps: false,
             has_nhts: false,
         },
@@ -461,6 +501,7 @@ function patientBatchForm() {
         validationErrors: [],
         fieldErrors: {},
         entryCount: 1,
+        sections: { household: true, socio: false },
 
         init() {
             document.addEventListener('click', (e) => {
@@ -496,6 +537,7 @@ function patientBatchForm() {
             this.householdQuery = item.text;
             this.householdResults = [];
             this.householdDropdownOpen = false;
+            this.sections.household = false;
         },
 
         selectFirstHousehold() {
@@ -508,6 +550,7 @@ function patientBatchForm() {
             this.selectedHousehold = null;
             this.householdQuery = '';
             this.householdResults = [];
+            this.sections.household = true;
             this.$nextTick(() => {
                 this.$refs.householdSearch?.focus();
             });
@@ -562,6 +605,7 @@ function patientBatchForm() {
                 if (response.ok) {
                     this.selectedHousehold = data;
                     this.creatingHousehold = false;
+                    this.sections.household = false;
 this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', contact_number: '' };
 
                     Swal.fire({
@@ -602,9 +646,9 @@ this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', cont
                 civil_status: '',
                 family_relationship: '',
                 birth_place: '',
-                is_philhealth_member: 'n',
+                is_philhealth_member: null,
                 philhealth_no: '',
-                is_pcb_member: 'n',
+                is_pcb_member: null,
                 has_4ps: false,
                 has_nhts: false,
             };
@@ -616,6 +660,7 @@ this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', cont
             // Do NOT clear selectedHousehold - keep it for batch entry efficiency (household carry-over)
             this.birthPlaceResults = [];
             this.birthPlaceDropdownOpen = false;
+            this.sections = { household: !this.selectedHousehold, socio: false };
             // Refocus first field for rapid entry
             this.$nextTick(() => {
                 this.$refs.firstNameInput?.focus();
@@ -658,6 +703,18 @@ this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', cont
             }, 500);
         },
 
+        expandSectionsWithErrors(errors) {
+            const householdFields = ['household_id', 'create_new_household', 'zone_id', 'head_first_name', 'head_last_name', 'contact_number'];
+            const socioFields = ['is_philhealth_member', 'philhealth_no', 'is_pcb_member', 'has_4ps', 'has_nhts'];
+
+            if (Object.keys(errors).some(k => householdFields.includes(k))) {
+                this.sections.household = true;
+            }
+            if (Object.keys(errors).some(k => socioFields.includes(k))) {
+                this.sections.socio = true;
+            }
+        },
+
         async submitForm() {
             this.submitting = true;
             this.validationErrors = [];
@@ -665,6 +722,7 @@ this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', cont
 
             if (!this.selectedHousehold) {
                 this.validationErrors.push('Please select or create a household.');
+                this.sections.household = true;
                 this.submitting = false;
                 return;
             }
@@ -711,6 +769,7 @@ this.newHousehold = { zone_id: '', head_first_name: '', head_last_name: '', cont
                         // Map server errors to fieldErrors for inline display
                         this.fieldErrors = data.errors;
                         this.validationErrors = Object.values(data.errors).flat();
+                        this.expandSectionsWithErrors(data.errors);
                     } else {
                         this.validationErrors = [data.message || 'An error occurred.'];
                     }
