@@ -1,10 +1,11 @@
 {{-- App header: mobile menu, global search, notifications, profile --}}
 {{-- Uses body Alpine state: openDropdown, openDrawer; expects $authUser, $can --}}
-<header class="app-header sticky top-0 z-40 shrink-0 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-1.5 border-b border-white/10 shadow-sm">
+<header class="app-header sticky top-0 z-40 shrink-0 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-2 border-b border-white/15 shadow-sm">
     <button type="button"
             @click="openDrawer($event)"
-            class="lg:hidden shrink-0 p-2.5 rounded-lg hover:bg-white/10 transition-colors text-white/90"
+            class="lg:hidden shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-lg hover:bg-white/10 active:bg-white/15 transition-colors text-white/90"
             aria-label="Open menu"
+            aria-controls="appSidebar"
             :aria-expanded="sidebarOpen.toString()">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -26,39 +27,39 @@
             );
         @endphp
 
-        {{-- Global Search (sm+; mobile search lives in the drawer) --}}
-        <div x-data="globalSearch({ allowHouseholds: {{ $can('household') ? 'true' : 'false' }} })"
-             @focus="openDropdown = null"
-             class="relative hidden sm:block min-w-0">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/50" aria-hidden="true"></i>
-                <input type="search" x-model="query" @input.debounce.300ms="search()" @click.away="close()"
-                       @keydown.escape="close()" @keydown.arrow-down.prevent="focusNext()" @keydown.arrow-up.prevent="focusPrev()" @keydown.enter.prevent="selectActive()"
-                       placeholder="Search patients, households..."
-                       class="w-52 lg:w-72 rounded-lg border border-white/20 bg-white/10 pl-9 pr-3 py-2 text-sm text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all"
-                       role="combobox" aria-autocomplete="list" aria-haspopup="listbox" :aria-expanded="(results.length > 0).toString()"
-                       aria-label="Search patients and households">
-            </div>
-            <div x-show="results.length > 0" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
-                 class="absolute top-full left-0 mt-2 w-full rounded-xl border border-border shadow-lg bg-surface-elevated z-50 max-h-80 overflow-y-auto"
-                 role="listbox">
-                    <template x-for="(item, index) in results" :key="item.url">
-                        <a :href="item.url" class="flex items-center gap-3 px-4 py-2.5 text-sm text-ink hover:bg-black/5 transition-colors border-b border-border last:border-0"
-                           :class="{ 'bg-teal-soft': index === activeIndex }" role="option" :aria-selected="(index === activeIndex).toString()">
-                            <span class="flex-1 min-w-0">
-                                <span x-html="highlightMatch(item.label, query)" class="block truncate"></span>
-                                <span x-show="item.subtext" x-text="item.subtext" class="block text-xs text-ink-muted truncate"></span>
-                            </span>
-                        </a>
-                    </template>
-            </div>
-        </div>
-
         <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+            {{-- Global Search (sm+; mobile search lives in the drawer) --}}
+            <div x-data="globalSearch({ allowHouseholds: {{ $can('household') ? 'true' : 'false' }} })"
+                 @focus="openDropdown = null"
+                 class="relative hidden sm:block min-w-0">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/50" aria-hidden="true"></i>
+                    <input type="search" x-model="query" @input.debounce.300ms="search()" @click.away="close()"
+                           @keydown.escape="close()" @keydown.arrow-down.prevent="focusNext()" @keydown.arrow-up.prevent="focusPrev()" @keydown.enter.prevent="selectActive()"
+                           placeholder="Search patients, households..."
+                           class="w-52 lg:w-72 h-10 rounded-lg border border-white/25 bg-white/[0.12] pl-9 pr-3 text-sm text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all"
+                           role="combobox" aria-autocomplete="list" aria-haspopup="listbox" :aria-expanded="(results.length > 0).toString()"
+                           aria-label="Search patients and households">
+                </div>
+                <div x-show="results.length > 0" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                     class="absolute top-full right-0 mt-2 w-full rounded-xl border border-border shadow-lg bg-surface-elevated z-50 max-h-80 overflow-y-auto"
+                     role="listbox">
+                        <template x-for="(item, index) in results" :key="item.url">
+                            <a :href="item.url" class="flex items-center gap-3 px-4 py-2.5 text-sm text-ink hover:bg-black/5 transition-colors border-b border-border last:border-0"
+                               :class="{ 'bg-teal-soft': index === activeIndex }" role="option" :aria-selected="(index === activeIndex).toString()">
+                                <span class="flex-1 min-w-0">
+                                    <span x-html="highlightMatch(item.label, query)" class="block truncate"></span>
+                                    <span x-show="item.subtext" x-text="item.subtext" class="block text-xs text-ink-muted truncate"></span>
+                                </span>
+                            </a>
+                        </template>
+                </div>
+            </div>
+
             {{-- Theme toggle: light/dark, persisted per browser (bhcis-theme) --}}
             <button type="button"
                     @click="$store.theme.toggle()"
-                    class="p-2.5 rounded-lg hover:bg-white/10 transition-colors text-white/90 hover:text-white"
+                    class="h-10 w-10 inline-flex items-center justify-center rounded-lg hover:bg-white/10 active:bg-white/15 transition-colors text-white/90 hover:text-white"
                     :aria-label="$store.theme.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                     :aria-pressed="$store.theme.isDark.toString()"
                     :title="$store.theme.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
@@ -74,11 +75,11 @@
                         :aria-expanded="(openDropdown === 'notifications').toString()"
                         aria-haspopup="true"
                         aria-controls="headerNotificationsMenu"
-                        class="relative p-2.5 rounded-lg hover:bg-white/10 transition-colors text-white/90 hover:text-white">
+                        class="relative h-10 w-10 inline-flex items-center justify-center rounded-lg hover:bg-white/10 active:bg-white/15 transition-colors text-white/90 hover:text-white">
                     <i class="fa-solid fa-bell text-lg" aria-hidden="true"></i>
                     <span class="sr-only">Notifications</span>
                     @if ($unreadCount > 0)
-                        <span class="absolute top-1 right-1 inline-flex items-center justify-center h-5 w-5 text-[10px] font-bold rounded-full bg-danger text-white" aria-hidden="true">
+                        <span class="absolute top-1 right-1 inline-flex items-center justify-center min-h-5 min-w-5 px-1 text-[10px] font-bold rounded-full bg-danger text-white" aria-hidden="true">
                             {{ $unreadCount > 9 ? '9+' : $unreadCount }}
                         </span>
                     @endif
@@ -153,14 +154,14 @@
             </div>
 
             {{-- Profile --}}
-            <div class="relative">
+            <div class="relative sm:border-l sm:border-white/15 sm:pl-2 sm:ml-0.5">
                 <button type="button"
                         @click="openDropdown = openDropdown === 'profile' ? null : 'profile'"
                         @click.away="openDropdown = openDropdown === 'profile' ? null : openDropdown"
                         :aria-expanded="(openDropdown === 'profile').toString()"
                         aria-haspopup="true"
                         aria-controls="headerProfileMenu"
-                        class="flex items-center gap-1.5 rounded-lg p-1.5 pr-2 hover:bg-white/10 transition-colors text-white">
+                        class="flex items-center gap-2 rounded-lg p-1.5 pr-2 hover:bg-white/10 active:bg-white/15 transition-colors text-white">
                     @if ($authUser->profile_photo_path)
                         <img src="/storage/{{ $authUser->profile_photo_path }}" alt="" class="h-8 w-8 rounded-full object-cover ring-1 ring-white/25">
                     @else
@@ -168,8 +169,12 @@
                             {{ $initials }}
                         </span>
                     @endif
-                    <span class="sr-only">{{ ucwords($username) }} - {{ $roleName }}</span>
-                    <svg class="w-3.5 h-3.5 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <span class="hidden lg:block text-left leading-tight max-w-[9rem] min-w-0">
+                        <span class="block text-sm font-medium text-white truncate">{{ ucwords($username) }}</span>
+                        <span class="block text-[11px] text-white/65 truncate">{{ $roleName }}</span>
+                    </span>
+                    <span class="sr-only lg:hidden">{{ ucwords($username) }} - {{ $roleName }}</span>
+                    <svg class="w-3.5 h-3.5 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 9l6 6 6-6"></path>
                     </svg>
                 </button>
