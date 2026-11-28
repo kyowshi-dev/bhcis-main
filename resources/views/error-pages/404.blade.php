@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found - BHCIS Sta. Ana</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
             --primary: #0d4a3c;
@@ -17,7 +14,7 @@
             --accent-blue: #0284c7;
             --bg-page: #f4f7f5;
         }
-        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg-page); color: var(--ink); }
+        body { font-family: 'Public Sans', system-ui, sans-serif; margin: 0; background: var(--bg-page); color: var(--ink); }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center">
