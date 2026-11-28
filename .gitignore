@@ -41,3 +41,5 @@ NOTIFICATIONS_QUICKSTART.md
 !.opencode/agents/
 !.opencode/rules/
 .claude
+AGENTS.md
+frontend_skill.md
