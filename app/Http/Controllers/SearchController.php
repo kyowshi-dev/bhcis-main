@@ -334,7 +334,7 @@ class SearchController extends Controller
 
         $like = '%'.$query.'%';
         $prefix = $query.'%';
-        $limit = 15;
+        $limit = 8;
 
         $results = DB::table('municipalities')
             ->join('provinces', 'provinces.id', '=', 'municipalities.province_id')
