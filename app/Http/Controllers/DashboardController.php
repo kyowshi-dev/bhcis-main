@@ -145,6 +145,7 @@ class DashboardController extends Controller
             'patientVolumeChartModel' => $patientVolumeChartModel,
             'presentingIllnessesChartModel' => $presentingIllnessesChartModel,
             'topPresentingIllnesses' => $topPresentingIllnesses,
+            'illnessColors' => DashboardChartsService::PIE_COLORS,
             'showResultsReady' => $user->canViewDashboardHandouts(),
             ...$handoutData,
         ]);
