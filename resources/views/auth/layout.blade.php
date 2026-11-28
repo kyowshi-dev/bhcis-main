@@ -15,15 +15,12 @@
         })();
     </script>
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/logo.svg') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         .auth-body {
             min-height: 100vh;
-            font-family: var(--font-sans, Poppins, sans-serif);
+            font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif);
             color: var(--ink);
             background: var(--bg-page);
         }
@@ -44,15 +41,6 @@
             padding: 1rem 1.25rem;
             color: var(--on-primary);
             background: linear-gradient(165deg, var(--primary-light) 0%, var(--primary) 50%, var(--primary-hover) 100%);
-        }
-
-        .auth-brand::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: url('{{ asset('img/bg.svg') }}') center/cover no-repeat;
-            opacity: 0.08;
-            pointer-events: none;
         }
 
         .auth-brand-inner {
@@ -116,30 +104,18 @@
             align-items: center;
             justify-content: center;
             padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+            background: var(--bg-surface);
         }
 
-        /* Decorative polka dots - static, token-colored, aria-hidden */
-        .auth-deco {
+        /* Translucent health center photo - white panel, green-tinted */
+        .auth-panel::before {
+            content: "";
             position: absolute;
             inset: 0;
+            background: url('{{ asset('img/health-center.png') }}') center / cover no-repeat;
+            opacity: 0.75;
             pointer-events: none;
             z-index: 0;
-        }
-
-        .auth-deco svg {
-            position: absolute;
-            display: block;
-            overflow: visible;
-        }
-
-        .auth-deco-tr {
-            top: 1.5rem;
-            right: 1.5rem;
-        }
-
-        .auth-deco-bl {
-            bottom: 1.5rem;
-            left: 1.5rem;
         }
 
         .auth-card {
@@ -151,30 +127,6 @@
             border-radius: 1.25rem;
             box-shadow: var(--shadow-lg);
             padding: clamp(1.5rem, 4vw, 2.25rem);
-        }
-
-        /* Brand-panel polka dots - desktop only */
-        .auth-brand-deco {
-            display: none;
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .auth-brand-deco svg {
-            position: absolute;
-            display: block;
-            overflow: visible;
-        }
-
-        .auth-brand-deco-tr {
-            top: 1.5rem;
-            right: 1.5rem;
-        }
-
-        .auth-brand-deco-br {
-            bottom: 1.5rem;
-            right: 1.5rem;
         }
 
         .auth-heading {
@@ -451,10 +403,10 @@
             .auth-brand-foot {
                 display: block;
             }
+        }
 
-            .auth-brand-deco {
-                display: block;
-            }
+        html.dark .auth-panel::before {
+            opacity: 0.2;
         }
 
         @media (max-width: 1023.98px) {
@@ -467,16 +419,6 @@
 <body class="auth-body antialiased">
     <div class="auth-shell">
         <aside class="auth-brand" aria-label="BHCIS Sta. Ana identity">
-            <div class="auth-brand-deco" aria-hidden="true">
-                <svg class="auth-brand-deco-tr" width="48" height="48" viewBox="0 0 48 48" focusable="false">
-                    <circle cx="38" cy="10" r="7" fill="rgba(255,255,255,0.16)" />
-                    <circle cx="18" cy="22" r="4" fill="rgba(255,255,255,0.11)" />
-                </svg>
-                <svg class="auth-brand-deco-br" width="48" height="48" viewBox="0 0 48 48" focusable="false">
-                    <circle cx="10" cy="38" r="8" fill="rgba(255,255,255,0.14)" />
-                    <circle cx="30" cy="26" r="4" fill="rgba(255,255,255,0.10)" />
-                </svg>
-            </div>
             <div class="auth-brand-inner">
                 <div class="auth-brand-top">
                     <div class="logo-mark auth-brand-logo">
@@ -494,16 +436,6 @@
         </aside>
 
         <main class="auth-panel">
-            <div class="auth-deco" aria-hidden="true">
-                <svg class="auth-deco-tr" width="48" height="48" viewBox="0 0 48 48" focusable="false">
-                    <circle cx="38" cy="10" r="7" style="fill: var(--primary)" opacity="0.14" />
-                    <circle cx="18" cy="22" r="4" style="fill: var(--primary)" opacity="0.10" />
-                </svg>
-                <svg class="auth-deco-bl" width="48" height="48" viewBox="0 0 48 48" focusable="false">
-                    <circle cx="10" cy="38" r="8" style="fill: var(--primary)" opacity="0.14" />
-                    <circle cx="30" cy="26" r="4" style="fill: var(--primary)" opacity="0.10" />
-                </svg>
-            </div>
             <button type="button" id="theme-toggle" class="theme-toggle"
                     aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
                 <i class="fa-solid fa-moon icon-moon text-lg" aria-hidden="true"></i>
