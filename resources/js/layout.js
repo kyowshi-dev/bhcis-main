@@ -1341,6 +1341,7 @@ window.showModal = showModal;
 window.hideModal = hideModal;
 window.safeFetch = safeFetch;
 window.globalSearch = globalSearch;
+window.sidebarTooltip = sidebarTooltip;
 
 /**
  * Global header search — queries patients and households endpoints,
@@ -1422,6 +1423,88 @@ function globalSearch(config) {
             if (!query || !text) return text;
             var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             return text.replace(new RegExp("(" + escaped + ")", "gi"), '<mark class="bg-accent-blue-soft text-ink rounded px-0.5">$1</mark>');
+        },
+    };
+}
+
+/**
+ * Collapsed-sidebar tooltips.
+ *
+ * A single fixed-position tooltip is teleported to <body> by the sidebar
+ * partial, so the rail's scroll container cannot clip it. Tooltips only
+ * appear on desktop while the rail is collapsed, and are shown for both
+ * pointer hover and keyboard focus. Link labels stay on aria-label, so
+ * the tooltip itself is decorative.
+ */
+function sidebarTooltip() {
+    return {
+        tooltip: null,
+        activeKey: null,
+        hoverTimer: null,
+
+        isEnabled: function () {
+            return (
+                window.matchMedia("(min-width: 1024px)").matches &&
+                document.documentElement.classList.contains("sidebar-collapsed")
+            );
+        },
+
+        triggerKey: function (trigger) {
+            return (
+                (trigger.getAttribute("href") || "") +
+                "|" +
+                (trigger.getAttribute("data-sidebar-tooltip") || "")
+            );
+        },
+
+        onPointerOver: function (event) {
+            var trigger = event.target.closest("[data-sidebar-tooltip]");
+
+            if (!trigger || !this.isEnabled()) {
+                this.hide();
+                return;
+            }
+
+            var key = this.triggerKey(trigger);
+            if (key === this.activeKey) return;
+
+            this.activeKey = key;
+            this.tooltip = null;
+
+            var self = this;
+            clearTimeout(this.hoverTimer);
+            this.hoverTimer = setTimeout(function () {
+                self.showNow(trigger);
+            }, 120);
+        },
+
+        onFocusIn: function (event) {
+            var trigger = event.target.closest("[data-sidebar-tooltip]");
+            if (!trigger || !this.isEnabled()) return;
+
+            this.activeKey = this.triggerKey(trigger);
+            this.showNow(trigger);
+        },
+
+        showNow: function (trigger) {
+            if (!trigger.isConnected) return;
+
+            var text = trigger.getAttribute("data-sidebar-tooltip");
+            if (!text) return;
+
+            var rect = trigger.getBoundingClientRect();
+            this.tooltip = {
+                text: text,
+                top: rect.top + rect.height / 2,
+                left: rect.right + 10,
+            };
+        },
+
+        hide: function () {
+            clearTimeout(this.hoverTimer);
+            this.hoverTimer = null;
+            this.activeKey = null;
+            this.tooltip = null;
         },
     };
 }
